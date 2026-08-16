@@ -1,0 +1,6 @@
+method,year,dataset,setting,accuracy,precision,recall,f1,auc,mcc,privacy,result_type,doi,notes
+SECIoHT-FL DNN,2025,WUSTL-EHMS-2020,DP federated,93.20,,,96.00,,,epsilon approximately 0.44,literature_reported,10.3390/electronics14010067,Use source paper protocol when discussing
+SECIoHT-FL CNN,2025,ECU-IoHT,DP federated,95.48,,,96.00,,,epsilon 0.34,literature_reported,10.3390/electronics14010067,Use source paper protocol when discussing
+MF-Transformer,2025,WUSTL-EHMS-2020,signature detection,99.88,,,,,,,none stated in comparison,literature_reported,10.1016/j.iot.2025.101597,Not a federated privacy-preserving method
+MF-Transformer,2025,ECU-IoHT,signature detection,99.42,,,,,,,none stated in comparison,literature_reported,10.1016/j.iot.2025.101597,Not a federated privacy-preserving method
+FedSMOTE-DP,2026,WUSTL-EHMS-2020,federated DP with secure aggregation,,,,,,,differential privacy,literature_reported,10.3390/s26051592,Populate exact metric row only from the source experiment/table used in the manuscript comparison

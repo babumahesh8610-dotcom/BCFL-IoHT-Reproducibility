@@ -1,0 +1,101 @@
+experiment:
+  seed: 42
+  deterministic: true
+  output_dir: outputs
+  device: auto
+
+datasets:
+  wustl_ehms_2020:
+    path: data/wustl_ehms_2020.csv
+    target: auto
+    positive_labels: [1, "1", "attack", "malicious", "anomaly"]
+  ecu_ioht:
+    path: data/ecu_ioht.csv
+    target: auto
+    positive_labels: [1, "1", "attack", "malicious", "anomaly"]
+  demo:
+    path: data/demo_ioht.csv
+    target: Label
+    positive_labels: [1, "1"]
+
+preprocessing:
+  test_size: 0.30
+  validation_size: 0.15
+  scaler: standard
+  oversample_training: true
+  max_categories_per_feature: 100
+  drop_duplicates: true
+  drop_missing_target: true
+
+model:
+  architecture: tabular_cnn
+  hidden_channels: 32
+  dropout: 0.20
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0001
+
+federated:
+  clients: 10
+  rounds: 20
+  local_epochs: 3
+  batch_size: 128
+  aggregation: quality_weighted_fedavg
+  min_clients_per_round: 2
+
+partition:
+  type: dirichlet
+  dirichlet_alpha: 0.5
+  min_samples_per_client: 20
+
+clustering:
+  enabled: true
+  n_clusters: 4
+  odd_even_schedule: true
+  energy_weight: 0.40
+  distance_weight: 0.35
+  similarity_weight: 0.25
+  device_metadata_csv: null
+
+compression:
+  enabled: true
+  sparsity: 0.50
+  quantization_bits: 8
+
+privacy:
+  differential_privacy:
+    enabled: false
+    noise_multiplier: 1.0
+    max_grad_norm: 1.0
+    delta: 1.0e-5
+  homomorphic_encryption:
+    enabled: false
+    backend: paillier
+    key_length: 1024
+    # Full Paillier aggregation is computationally expensive.
+    # Use it for privacy/overhead experiments or smaller models.
+
+security:
+  robust_weighting: true
+  update_clip_norm: 10.0
+  inconsistency_temperature: 2.0
+  malicious_fraction: 0.0
+  attack: none
+  attack_scale: 5.0
+
+blockchain:
+  backend: local
+  ledger_path: outputs/ledgers/bcfl_ledger.jsonl
+  rpc_url: null
+  contract_address: null
+
+ipfs:
+  backend: local
+  cas_dir: outputs/cas
+  api_url: http://127.0.0.1:5001
+
+evaluation:
+  bootstrap_samples: 200
+  confidence_level: 0.95
+  shap_enabled: false
+  threshold: 0.50
